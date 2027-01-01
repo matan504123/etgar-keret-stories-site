@@ -1,0 +1,73 @@
+@font-face { font-family: Fraunces; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --ink: #2a211c;
+  --soft: #6b605a;
+  --cream: #fff6e2;
+  --red: #b92f23;
+  /* one unit of the game's 1920 x 1080 picture, which always fills the window */
+  --u: calc(max(100vw, 177.78svh) / 1920);
+  --fx: 960;               /* the picture's x that stands in the middle of the window */
+}
+@media (max-aspect-ratio: 1/1) { :root { --fx: 1330; } }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.1875rem/1.6 Fraunces, Georgia, serif; }
+h1, h2 { font-weight: 600; line-height: 1.06; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+
+/* ------------------------------------------------------------ the picture: one screen */
+.home { position: relative; height: 100svh; min-height: 24rem; overflow: hidden; background: #a7b6bf; }
+.home main { position: absolute; inset: 0; overflow: hidden; }
+.stage { position: absolute; left: calc(50vw - var(--fx) * var(--u)); top: calc(100% - 1080 * var(--u)); }
+.stage img, .stage svg { position: absolute; max-width: none; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+.shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgb(51 26 13 / .66), rgb(51 26 13 / 0) 60%); }
+.name { position: absolute; inset: clamp(2rem, 8svh, 5.5rem) 1.25rem auto; text-align: center; color: var(--cream); text-shadow: 0 .04em .14em rgb(46 26 13 / .6); pointer-events: none; }
+.name h1 { font-size: clamp(3.3rem, min(10vw, 19svh), 10rem); line-height: .96; letter-spacing: -.03em; }
+.name p { font-size: clamp(1.25rem, 2.2vw, 1.8rem); line-height: 1.35; font-weight: 500; margin-top: .8em; }
+.home footer { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 2.5rem; padding: 1.1rem clamp(1.25rem, 4vw, 3.5rem) calc(1.2rem + env(safe-area-inset-bottom)); font-weight: 500; line-height: 1.45;
+  background: linear-gradient(transparent, rgb(186 180 112 / .85) 45%); }
+footer nav { display: flex; gap: 1.6rem; }
+
+/* it opens as a pop-up book does: every piece stands up from the ground it is on */
+.up { transform-origin: var(--foot, 50% 100%); animation: up .95s var(--wait, 0s) linear(0, .012, .05 4%, .2 10%, .74 25%, .94 32%, 1.06 39%, 1.095 45%, 1.07 52%, 1.005 65%, .985 74%, .995 86%, 1) backwards; }
+@keyframes up { from { transform: scaleY(0) skewX(6deg); } }
+.far { --wait: .15s; }
+.building { --wait: .3s; }
+.washing { --wait: .75s; --foot: 50% 130%; }
+.tree { --wait: .62s; --foot: 48% 97%; }
+.bike { --wait: .95s; transform-origin: calc(720 * var(--u)) calc(684 * var(--u)); }
+.stone { --wait: 1.02s; }
+.ball { --wait: 1.1s; transform-origin: calc(470 * var(--u)) calc(938 * var(--u)); }
+.boy { --wait: 1.2s; --foot: 50% 97%; }
+.name > * { animation: show .8s 1.5s ease-out backwards; }
+.home footer { animation: show .8s 1.9s ease-out backwards; }
+@keyframes show { from { opacity: 0; } }
+
+/* and then it is alive */
+.lids { transform: scaleY(0); transform-origin: 0 -54px; animation: blink 5.3s 2.4s infinite; }
+@keyframes blink { 0%, 96.5%, 100% { transform: scaleY(0); } 97.6%, 98.6% { transform: scaleY(1); } }
+.eyes { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+.butterfly { animation: show .5s 2.2s backwards, fly 14s 2.2s ease-in-out infinite; }
+@keyframes fly { 25% { translate: -90% -160%; rotate: -14deg; } 50% { translate: 60% -240%; rotate: 10deg; } 75% { translate: 150% -70%; rotate: -8deg; } }
+.ball, .boy { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+@media (max-aspect-ratio: 1/1) {
+  .stage .boy { --x: 1190 !important; }
+  .home footer { flex-direction: column; }
+}
+
+/* ------------------------------------------------------------ privacy, support */
+.page { max-width: 38rem; margin: 0 auto; padding: clamp(2rem, 7vw, 5rem) 1.25rem 0; }
+.page .home-link { font-weight: 600; text-decoration: none; }
+.page h1 { font-size: clamp(2.6rem, 8vw, 4.2rem); margin: 2.2rem 0 1.4rem; }
+.page p + p { margin-top: 1rem; }
+.page a:hover { color: var(--red); }
+.page + footer { max-width: 38rem; margin: 4rem auto 0; padding: 0 1.25rem 3rem; color: var(--soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .up, .name > *, .home footer, .lids, .butterfly { animation: none; }
+}
